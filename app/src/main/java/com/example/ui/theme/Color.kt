@@ -1,0 +1,65 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light Botanical Editorial Palette
+val ForestPrimary = Color(0xFF1C3128)
+val ForestOnPrimary = Color(0xFFFDFBF7)
+val SageContainer = Color(0xFFDCE6DF)
+val SageOnContainer = Color(0xFF12231B)
+
+val TerracottaSecondary = Color(0xFFB96A5C)
+val TerracottaOnSecondary = Color(0xFFFFFFFF)
+val BlushContainer = Color(0xFFF6E3DD)
+val BlushOnContainer = Color(0xFF4A1E16)
+
+val ChampagneTertiary = Color(0xFF9A7440)
+val ChampagneOnTertiary = Color(0xFFFFFFFF)
+val CreamGoldContainer = Color(0xFFF4E9D7)
+val CreamGoldOnContainer = Color(0xFF3B280D)
+
+val AlabasterBackground = Color(0xFFFAF7F2)
+val CharcoalOnBackground = Color(0xFF1D211E)
+val WarmTaupe = Color(0xFF5D635E)
+val StoneSurfaceLow = Color(0xFFF4EFE6)
+val StoneSurface = Color(0xFFEDE7DB)
+val StoneSurfaceHigh = Color(0xFFE5DDD0)
+val StoneSurfaceHighest = Color(0xFFDDD3C4)
+val StoneOutline = Color(0xFFD4CCC0)
+val LinenHairline = Color(0xFFE6E0D6)
+val RoseError = Color(0xFFA63232)
+val RoseErrorContainer = Color(0xFFF9E4E4)
+val RoseOnErrorContainer = Color(0xFF5C1515)
+
+// Dark Botanical Palette
+val DarkForestBackground = Color(0xFF121815)
+val DarkSurfaceLow = Color(0xFF18201C)
+val DarkSurface = Color(0xFF1E2823)
+val DarkSurfaceHigh = Color(0xFF26322C)
+val DarkSurfaceHighest = Color(0xFF303E37)
+val DarkSagePrimary = Color(0xFFA9C9B6)
+val DarkOnPrimary = Color(0xFF10241A)
+val DarkSageContainer = Color(0xFF233A2E)
+val DarkOnPrimaryContainer = Color(0xFFD4EADF)
+val DarkBlushSecondary = Color(0xFFE6A79A)
+val DarkOnSecondary = Color(0xFF451911)
+val DarkBlushContainer = Color(0xFF5D2D24)
+val DarkOnSecondaryContainer = Color(0xFFFFDAD2)
+val DarkGoldTertiary = Color(0xFFDEC18F)
+val DarkOnTertiary = Color(0xFF3A280A)
+val DarkOnSurface = Color(0xFFECEAE4)
+val DarkOnSurfaceVariant = Color(0xFFB4B9B3)
+val DarkOutline = Color(0xFF454E48)
+val DarkOutlineVariant = Color(0xFF2F3833)
+
+// Semantic Status Accents
+val StatusPendingBg = Color(0xFFF6EBD5)
+val StatusPendingFg = Color(0xFF7D5817)
+val StatusPreparingBg = Color(0xFFE2ECF4)
+val StatusPreparingFg = Color(0xFF234F73)
+val StatusOutBg = Color(0xFFF5E2DA)
+val StatusOutFg = Color(0xFF8B432B)
+val StatusDeliveredBg = Color(0xFFDAEADE)
+val StatusDeliveredFg = Color(0xFF1D4D2E)
+val StatusCancelledBg = Color(0xFFF4DFDF)
+val StatusCancelledFg = Color(0xFF822727)

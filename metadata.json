@@ -1,0 +1,6 @@
+{
+  "name": "Petal Atelier",
+  "description": "Boutique flower shop for bouquets, garlands, money and chocolate bouquets, custom creations, online ordering, and store admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

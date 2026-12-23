@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog item sold in Petal Atelier (bouquet, garland, money bouquet, or chocolate bouquet).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Display name of the product (2-80 chars)." },
+        "description": { "type": "string", "description": "Product description (1-500 chars)." },
+        "category": { "type": "string", "enum": ["BOUQUET", "GARLAND", "MONEY", "CHOCOLATE"], "description": "Catalog category." },
+        "priceCents": { "type": "integer", "description": "Unit price in USD cents (1 to 10000000)." },
+        "imageKey": { "type": "string", "description": "Bundled editorial drawable key." },
+        "imageUrl": { "type": "string", "description": "Optional external HTTPS photo URL." },
+        "available": { "type": "boolean", "description": "Whether the product is currently in stock." },
+        "featured": { "type": "boolean", "description": "Whether highlighted in the storefront." },
+        "stemCount": { "type": "integer", "description": "Approximate number of stems, notes, or pieces." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["title", "description", "category", "priceCents", "imageKey", "available", "featured", "stemCount", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and saved delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Customer display name." },
+        "email": { "type": "string", "description": "Customer email address." },
+        "phone": { "type": "string", "description": "Default contact phone number." },
+        "streetAddress": { "type": "string", "description": "Default street address." },
+        "apartment": { "type": "string", "description": "Optional apartment or suite." },
+        "city": { "type": "string", "description": "Default delivery city." },
+        "postalCode": { "type": "string", "description": "Default delivery postal code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Customer shopping cart line item (catalog or bespoke custom bouquet).",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Catalog product ID or 'custom'." },
+        "title": { "type": "string", "description": "Display title." },
+        "category": { "type": "string", "enum": ["BOUQUET", "GARLAND", "MONEY", "CHOCOLATE", "CUSTOM"], "description": "Item category." },
+        "unitPriceCents": { "type": "integer", "description": "Unit price in USD cents." },
+        "quantity": { "type": "integer", "description": "Quantity (1-50)." },
+        "imageKey": { "type": "string", "description": "Bundled drawable key." },
+        "imageUrl": { "type": "string", "description": "Optional external HTTPS photo URL." },
+        "customDetails": { "type": "string", "description": "Optional summary of custom bouquet selections." },
+        "giftNote": { "type": "string", "description": "Optional gift card note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["productId", "title", "category", "unitPriceCents", "quantity", "imageKey", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer flower shop order placed online.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "customerEmail": { "type": "string", "description": "Customer email address." },
+        "recipientName": { "type": "string", "description": "Recipient full name." },
+        "phone": { "type": "string", "description": "Delivery contact phone." },
+        "streetAddress": { "type": "string", "description": "Delivery street address." },
+        "apartment": { "type": "string", "description": "Optional apartment/suite." },
+        "city": { "type": "string", "description": "Delivery city." },
+        "postalCode": { "type": "string", "description": "Delivery postal code." },
+        "deliveryDateLabel": { "type": "string", "description": "Requested delivery window label." },
+        "deliveryNotes": { "type": "string", "description": "Optional courier instructions." },
+        "paymentMethod": { "type": "string", "enum": ["ONLINE_CARD", "BANK_TRANSFER", "CASH_ON_DELIVERY"], "description": "Chosen payment option." },
+        "status": { "type": "string", "enum": ["PENDING", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"], "description": "Fulfillment lifecycle status." },
+        "subtotalCents": { "type": "integer", "description": "Items subtotal in USD cents." },
+        "deliveryFeeCents": { "type": "integer", "description": "Delivery fee in USD cents." },
+        "totalCents": { "type": "integer", "description": "Grand total (subtotal + delivery) in USD cents." },
+        "itemCount": { "type": "integer", "description": "Total unit count across all line items." },
+        "items": { "type": "array", "description": "Bounded list (1-25) of ordered line item maps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "customerEmail", "recipientName", "phone", "streetAddress", "city", "postalCode", "deliveryDateLabel", "paymentMethod", "status", "subtotalCents", "deliveryFeeCents", "totalCents", "itemCount", "items", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Allowlist of admin UIDs granted store management privileges."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shared flower shop product catalog readable by signed-in users and writable by admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and saved default delivery addresses."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Owner-isolated shopping cart line items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by owner UID with full visibility and status control for admins."
+    }
+  }
+}
